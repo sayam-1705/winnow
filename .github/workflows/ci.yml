@@ -75,5 +75,5 @@ jobs:
           go-version-file: go.mod
       - name: govulncheck
         run: |
-          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          go install golang.org/x/vuln/cmd/govulncheck@master
           govulncheck ./...
