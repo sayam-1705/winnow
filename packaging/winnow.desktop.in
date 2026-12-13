@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Winnow
+GenericName=System Cleaner
+Comment=Clean up your Ubuntu system and know what you are removing
+Exec=@BINPATH@ gui
+Icon=winnow
+Terminal=false
+Categories=System;Utility;
+Keywords=cleanup;clean;disk;space;apt;docker;cache;
+StartupNotify=false

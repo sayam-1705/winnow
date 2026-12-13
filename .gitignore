@@ -1,0 +1,12 @@
+# build output
+/dist/
+/winnow
+*.test
+*.out
+coverage.txt
+
+# editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

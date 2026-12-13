@@ -1,0 +1,74 @@
+name: Release
+
+# Push a tag such as v0.3.0 to publish a release:
+#   git tag -a v0.3.0 -m "Winnow 0.3.0" && git push origin v0.3.0
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Work out the version
+        id: v
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          case "$tag" in v[0-9]*) ;; *) echo "tag $tag must look like v1.2.3"; exit 1 ;; esac
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          case "$tag" in *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;; *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;; esac
+
+      - name: Release notes from CHANGELOG.md
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            $0 ~ "^## " v "([ ]|$)" { on=1; next }
+            on && /^## / { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "CHANGELOG.md has no section '## ${VERSION}'. Add one before tagging." >&2
+            exit 1
+          fi
+          cat notes.md
+
+      - name: Check
+        run: make check
+
+      - name: Build packages
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          ./packaging/build-release.sh
+
+      - name: Prove where the files came from (build provenance)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/release/*
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ steps.v.outputs.prerelease }}
+        run: |
+          flags=()
+          if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" dist/release/* \
+            --title "Winnow ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md \
+            --verify-tag "${flags[@]}"

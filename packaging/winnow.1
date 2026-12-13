@@ -1,0 +1,196 @@
+.TH WINNOW 1 "December 2026" "winnow 0.3.0" "User Commands"
+.SH NAME
+winnow \- safe, explainable system cleanup for Ubuntu
+.SH SYNOPSIS
+.B winnow
+.I command
+.RI [ options ]
+.SH DESCRIPTION
+.B Winnow
+finds things that can be cleaned up on an Ubuntu system: unused packages, old kernels,
+caches, logs, Docker leftovers, old node_modules folders, large old files and duplicates.
+It also lists the packages and applications you installed so that you can remove the ones
+you no longer want.
+.PP
+Every item comes with an explanation of what it is, why it exists, what happens if it is
+removed and how to undo it. Winnow previews before it changes anything, moves your files
+to the Trash by default, and asks for administrator rights only for the few steps that need
+them. Scanning never changes anything.
+.SH COMMANDS
+.TP
+.B scan
+Find things that can be cleaned up. With
+.B \-\-explain
+each item's explanation is printed; with
+.B \-\-json
+the result is machine readable.
+.TP
+.B clean
+Preview, confirm and remove items. Without options it selects the low risk items of the
+quick scanners. Package and application lists are never cleaned in bulk: choose items with
+.B \-\-select
+or take everything of one list with
+.BR \-\-all\-in .
+.TP
+.B explain \fIid\fR
+Explain one item (ids are shown by
+.BR "winnow scan" ).
+.TP
+.B packages
+List installed APT, npm, pnpm and pip packages. Use
+.B \-\-only
+to choose managers and
+.B \-\-filter
+to search by name.
+.TP
+.B apps
+List installed applications (.deb, snap and Flatpak). Third-party applications such as
+Docker Desktop, Visual Studio Code or MongoDB are listed as removable; system packages are
+shown as protected and are never removed.
+.TP
+.B ignore \fIid\fR[,\fIid\fR...]
+Hide items you want to keep so they no longer show up.
+.B \-\-list
+shows what is hidden and
+.B \-\-remove \fIid\fR
+shows an item again.
+.TP
+.B config
+Show the settings in use.
+.B \-\-init
+creates the settings file with every option commented out.
+.TP
+.B list
+List the available scanners.
+.TP
+.B log
+Show what Winnow has removed before.
+.B \-\-reinstall
+prints the commands that put removed packages and applications back
+.RB ( \-\-since
+.I 30d
+limits it to recent removals).
+.TP
+.B gui
+Open the graphical interface in your browser. It listens on 127.0.0.1 only and requires a
+per-run token.
+.TP
+.B completion \fIshell\fR
+Print a completion script for bash, zsh or fish.
+.TP
+.B version
+Print the version.
+.SH OPTIONS
+Options for
+.BR scan ,
+.BR clean ,
+.BR explain ,
+.B packages
+.BR apps ,
+and
+.BR gui :
+.TP
+.BI \-\-only " a,b"
+Run only these scanners (see
+.BR "winnow list" ).
+.TP
+.B \-\-deep
+Also run the slow scanners (large files, duplicates, node_modules).
+.TP
+.BI \-\-root " dir[,dir]"
+Folders for the deep scanners (default: your home folder).
+.TP
+.BI \-\-exclude " dir[,dir]"
+Folders to skip.
+.TP
+.BI \-\-tmp\-age " 7d"
+Age after which /tmp entries are listed.
+.TP
+.BI \-\-large\-size " 500M"
+Minimum size for large old files.
+.TP
+.BI \-\-large\-age " 90d"
+Minimum age for large old files.
+.TP
+.BI \-\-dup\-min\-size " 1M"
+Minimum size for the duplicate finder.
+.TP
+.BI \-\-node\-modules\-age " 90d"
+Idle time before a project's node_modules is listed.
+.TP
+.BI \-\-journal\-keep " 200M"
+Journal size kept when vacuuming.
+.PP
+Options of
+.BR clean :
+.TP
+.BI \-\-max\-risk " low|medium|high"
+Highest risk selected by default (default low).
+.TP
+.BI \-\-select " id,id"
+Clean exactly these items.
+.TP
+.BI \-\-all\-in " scanner,scanner"
+Select every item of these scanners, for example
+.BR pkg\-npm .
+.TP
+.B \-\-dry\-run
+Show what would happen and change nothing.
+.TP
+.B \-\-yes
+Do not ask for confirmation (needed when not run from a terminal).
+.TP
+.B \-\-permanent
+Delete files instead of moving them to the Trash.
+.PP
+Durations look like 7d, 12w or 1y; sizes like 500M or 2G.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Something failed, or part of a cleanup could not be done.
+.TP
+.B 2
+Usage error, or an invalid settings file.
+.SH FILES
+.TP
+.I ~/.config/winnow/config.toml
+Settings; every option is optional and command line options override it. Create it with
+.BR "winnow config \-\-init" .
+.TP
+.I ~/.config/winnow/ignore
+Items hidden with
+.BR "winnow ignore" .
+One id per line; it is safe to edit by hand.
+.TP
+.I ~/.local/state/winnow/actions.jsonl
+The log of everything Winnow removed. Both locations honour
+.B XDG_CONFIG_HOME
+and
+.BR XDG_STATE_HOME .
+.SH SAFETY
+Winnow never touches system packages (the desktop, kernels in use, sudo, apt, snapd and
+Winnow itself), an active snap revision, or protected folders such as ~/.ssh and ~/.gnupg.
+Removing APT packages and applications cannot be undone by Winnow, so it records them;
+.B winnow log \-\-reinstall
+prints the commands to restore them. The privileged helper runs only a fixed list of
+operations and re-checks every argument.
+.SH EXAMPLES
+.nf
+winnow scan
+winnow clean \-\-dry\-run
+winnow explain apt:1a2b3c4d5e
+winnow apps \-\-filter docker
+winnow clean \-\-select app\-deb:0a1b2c3d4e \-\-dry\-run
+winnow clean \-\-all\-in pkg\-pip \-\-dry\-run
+winnow ignore usercache:1a2b3c4d5e
+winnow log \-\-reinstall
+.fi
+.SH BUGS
+Report bugs at https://github.com/sayam-1705/winnow/issues. For security problems see SECURITY.md.
+.SH AUTHOR
+Sayam (https://github.com/sayam-1705).
+.SH LICENSE
+MIT.

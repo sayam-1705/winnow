@@ -1,0 +1,248 @@
+{
+  "temp.entry": {
+    "what": "{name} is a temporary file or folder in {tmpdir}, untouched for {age}.",
+    "why": "Programs put scratch data in {tmpdir} while they work (downloads, build output, extracted archives) and often forget to remove it. Anything here is meant to be disposable.",
+    "if_removed": "Nothing should break. A program that is still running and using the file could fail, which is why only entries untouched for a while are listed.",
+    "undo": "Not recoverable once deleted, but the content was temporary by design."
+  },
+  "cache.user": {
+    "what": "{name} is a cache folder in your ~/.cache, used by an application to avoid repeating work.",
+    "why": "Apps store downloaded data, thumbnails and compiled results here so they start faster next time. The folder is {size} now.",
+    "if_removed": "The application rebuilds what it needs the next time it runs, so it may be slower or re-download data once.",
+    "undo": "Not needed; the cache is recreated automatically."
+  },
+  "cache.thumbnails": {
+    "what": "Image previews that your file manager generated so folders with pictures open quickly.",
+    "why": "Every time you browse a folder of images or videos, a small preview is saved here. Old previews of files you no longer have pile up.",
+    "if_removed": "Previews are generated again when you next open the folder.",
+    "undo": "Not needed; thumbnails regenerate on demand."
+  },
+  "cache.browser": {
+    "what": "The web cache of {name}: saved copies of pages, images and scripts.",
+    "why": "Browsers keep these so pages you revisit load faster. The cache grows until the browser prunes it.",
+    "if_removed": "Websites load a little slower once while the cache refills. Your bookmarks, passwords and history are stored elsewhere and are not touched.",
+    "undo": "Not needed; the cache refills as you browse."
+  },
+  "trash": {
+    "what": "Files you already deleted that are waiting in your Trash.",
+    "why": "The Trash keeps deleted files until you empty it so you can restore them by mistake. It currently holds {size}.",
+    "if_removed": "The files are gone for good. Space is only freed once the Trash is emptied.",
+    "undo": "Not recoverable. Check the Trash first if you are unsure."
+  },
+  "apt.autoremove": {
+    "what": "{count} packages that were installed as dependencies and are no longer needed by anything.",
+    "why": "When you remove an application, the libraries it pulled in stay behind. APT tracks which packages were installed automatically and are now orphaned.",
+    "if_removed": "Nothing you installed deliberately is affected. If you later need one of these packages, APT reinstalls it.",
+    "undo": "Reinstall any package with: sudo apt install <name>."
+  },
+  "apt.cache": {
+    "what": "Downloaded .deb package files kept in /var/cache/apt/archives.",
+    "why": "APT keeps the installer files of packages it has installed or upgraded. They are no longer needed once the package is installed.",
+    "if_removed": "Installed software is not affected. Reinstalling a package downloads it again.",
+    "undo": "Not needed; APT downloads packages again when required."
+  },
+  "apt.rc": {
+    "what": "Leftover configuration files of {name}, a package that was removed but not purged.",
+    "why": "Removing a package normally keeps its configuration files in case you reinstall. Package state 'rc' means removed, config remains.",
+    "if_removed": "Only the leftover settings under /etc for that package are deleted. The software itself is already gone.",
+    "undo": "If you reinstall {name} it starts with default settings."
+  },
+  "kernel.old": {
+    "what": "Linux kernel {version}, an older kernel you are not running.",
+    "why": "Ubuntu keeps previous kernels after upgrades as a fallback in case the new one fails to boot. Winnow always keeps the kernel you are running now and the newest installed one.",
+    "if_removed": "Frees space in /boot and /usr/lib/modules. You still have two working kernels to boot from.",
+    "undo": "Reinstall with: sudo apt install linux-image-{version}-generic (if still available in the archive)."
+  },
+  "snap.old": {
+    "what": "Revision {rev} of the snap {name}, a disabled old version kept after an update.",
+    "why": "Snap keeps the previous revisions of each package (usually two) so it can roll back a bad update. Disabled revisions are not in use.",
+    "if_removed": "The current version is untouched. You lose the ability to roll back to this revision.",
+    "undo": "Not needed; the current revision keeps working."
+  },
+  "snap.cache": {
+    "what": "Partial and cached snap downloads in /var/lib/snapd/cache.",
+    "why": "snapd keeps downloaded snap files here so it can apply them or delta-update quickly.",
+    "if_removed": "snapd downloads again the next time it needs the files.",
+    "undo": "Not needed; the cache refills during the next refresh."
+  },
+  "flatpak.unused": {
+    "what": "Flatpak runtimes and extensions that no installed Flatpak app uses.",
+    "why": "Flatpak apps depend on shared runtimes. When an app is removed or moved to a newer runtime, the old one stays until it is cleaned up.",
+    "if_removed": "Only runtimes Flatpak itself reports as unused are removed. Your apps keep working.",
+    "undo": "Flatpak reinstalls a runtime automatically when an app needs it."
+  },
+  "docker.container": {
+    "what": "The stopped container {name} (image {image}).",
+    "why": "Containers that exited are kept until removed so you can inspect their logs or restart them. Over time they accumulate.",
+    "if_removed": "The container, its writable layer and its logs are deleted. Named volumes it used are not deleted.",
+    "undo": "Not recoverable, but you can create a new container from the same image."
+  },
+  "docker.image": {
+    "what": "A dangling Docker image ({id}): a layer with no name or tag.",
+    "why": "Rebuilding an image with the same tag leaves the previous version untagged. Nothing refers to it any more.",
+    "if_removed": "Frees disk space. No tagged image or running container uses it.",
+    "undo": "Not recoverable, but rebuilding or pulling the image recreates it."
+  },
+  "docker.volume": {
+    "what": "The Docker volume {name}, which no container is using.",
+    "why": "Volumes hold persistent data such as databases. A volume with no container attached may be leftover, or may hold data you still want.",
+    "if_removed": "All data inside the volume is permanently deleted.",
+    "undo": "Not recoverable. Check the volume contents with 'docker run --rm -v {name}:/v alpine ls /v' before removing."
+  },
+  "docker.buildcache": {
+    "what": "Docker's build cache, the layers saved from previous image builds.",
+    "why": "BuildKit keeps intermediate layers so repeated builds are fast. The cache can grow to many gigabytes.",
+    "if_removed": "The next image build is slower because layers are rebuilt from scratch.",
+    "undo": "Not needed; the cache is rebuilt as you build images."
+  },
+  "logs.journal": {
+    "what": "The systemd journal (system logs) currently uses {size}.",
+    "why": "systemd-journald stores logs from services and the kernel and keeps growing until its size limit is hit.",
+    "if_removed": "Older log entries are discarded until the journal is about {keep}. Recent logs, which are the useful ones for debugging, stay.",
+    "undo": "Deleted log entries cannot be recovered."
+  },
+  "logs.rotated": {
+    "what": "{count} rotated log files in /var/log (compressed or numbered copies such as syslog.1 and kern.log.2.gz).",
+    "why": "logrotate renames and compresses old logs. Ubuntu keeps several generations, mostly just for history.",
+    "if_removed": "Only archived copies of old logs are deleted. Current logs are untouched.",
+    "undo": "Not recoverable, but only old history is lost."
+  },
+  "logs.crash": {
+    "what": "{count} crash reports and core dumps (/var/crash and systemd coredumps).",
+    "why": "When a program crashes, Ubuntu saves a report or memory dump so it can be sent to developers or debugged. They can be large.",
+    "if_removed": "You lose the ability to debug or report those crashes. Nothing else is affected.",
+    "undo": "Not recoverable."
+  },
+  "dev.cache": {
+    "what": "{name}: the download and build cache of a developer tool.",
+    "why": "{why}",
+    "if_removed": "{if_removed}",
+    "undo": "Not needed; the tool rebuilds this cache automatically."
+  },
+  "dev.project": {
+    "what": "The node_modules folder of the project at {project}, not modified for {age}.",
+    "why": "npm, pnpm and yarn install every dependency of a project into node_modules. Old projects keep these large folders even when you no longer work on them.",
+    "if_removed": "The project's source code is untouched. Run npm install (or your package manager's install) in the project to restore it.",
+    "undo": "Run 'npm install' in the project folder."
+  },
+  "large.file": {
+    "what": "{name} is a large file ({size}) that has not been modified for {age}.",
+    "why": "Large files such as videos, disk images, archives and downloaded installers are usually the quickest way to reclaim space.",
+    "if_removed": "The file is moved to your Trash, so you can restore it until you empty the Trash. Winnow cannot tell whether you still need its contents.",
+    "undo": "Restore it from the Trash (Winnow does not delete it permanently unless you ask)."
+  },
+  "dup.set": {
+    "what": "{count} identical copies of {name}, each {size}.",
+    "why": "Winnow compared file contents (not just names) and found byte-for-byte identical files. Downloading something twice or copying folders around creates these.",
+    "if_removed": "One copy is kept ({keep}); the others go to the Trash. Programs or projects that point at a removed copy's path will no longer find it.",
+    "undo": "Restore the copies from the Trash."
+  },
+  "admin.opt": {
+    "what": "{name} in /opt, software that was not installed by a package.",
+    "why": "/opt is where manually installed third-party software is placed. APT does not manage it, so it never gets cleaned up automatically.",
+    "if_removed": "Winnow will not remove it. If you uninstall the application yourself, remove this folder and any launchers or PATH entries pointing to it.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "admin.backups": {
+    "what": "{name} in /var/backups: an automatic backup of system data such as the package database or user lists.",
+    "why": "Cron jobs save copies of files like /etc/passwd and the dpkg status here as a safety net.",
+    "if_removed": "Winnow will not remove it. These files are small and are useful if the originals are corrupted.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "admin.varcache": {
+    "what": "/var/cache/{name} is using {size}.",
+    "why": "Services keep cached data under /var/cache. Which of it is safe to delete depends on the service.",
+    "if_removed": "Winnow will not remove it. Check what uses it (for example with 'dpkg -S /var/cache/{name}') before cleaning it up manually.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "pkg.apt": {
+    "what": "{name} {version} is an APT package that is marked as manually installed. {summary}",
+    "why": "You or an installer asked for it explicitly (apt-mark showmanual lists these), as opposed to packages pulled in only as dependencies. Ubuntu's installer also marks some software as manual.",
+    "if_removed": "The package is removed (its settings stay until purged). Anything that depends on it is removed too; Preview shows the complete list first, and Winnow refuses if a system package would be affected. Libraries it pulled in stay behind until you run the apt autoremove cleanup.",
+    "undo": "Reinstall with: sudo apt install {name}."
+  },
+  "pkg.protected": {
+    "what": "{name} {version} is an APT package that Winnow will not remove. {summary}",
+    "why": "It is {reason}.",
+    "if_removed": "Winnow never removes it. Removing it by hand could stop your system from booting or break the desktop or package manager.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "pkg.npm": {
+    "what": "{name} {version} is a package installed globally with npm.",
+    "why": "Someone ran 'npm install -g {name}', usually to get a command-line tool. It lives in {root}.",
+    "if_removed": "The command and its files are deleted. Projects that use their own local copy in node_modules are not affected.",
+    "undo": "Reinstall with: npm install -g {name}."
+  },
+  "pkg.npm.admin": {
+    "what": "{name} {version} is a package installed globally with npm into {root}.",
+    "why": "That folder belongs to the system, so only an administrator can change it.",
+    "if_removed": "Winnow will not remove it. To remove it yourself run: sudo npm uninstall -g {name}.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "pkg.node": {
+    "what": "{name} {version} is part of your Node.js installation.",
+    "why": "npm and corepack ship with Node.js and are needed to manage other packages.",
+    "if_removed": "Winnow never removes it. Removing it would break npm itself.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "pkg.pnpm": {
+    "what": "{name} {version} is a package installed globally with pnpm.",
+    "why": "Someone ran 'pnpm add -g {name}', usually to get a command-line tool. It lives in {root}.",
+    "if_removed": "The command is removed from pnpm's global folder. Projects with their own dependency on it are not affected.",
+    "undo": "Reinstall with: pnpm add -g {name}."
+  },
+  "pkg.pip": {
+    "what": "{name} {version} is a Python package installed for your user only (pip install --user).",
+    "why": "It lives in your own Python folder (~/.local), not in a virtual environment and not in the system's Python packages managed by APT.",
+    "if_removed": "The package is uninstalled for your user. Scripts that import it will fail until you reinstall it. Packages installed by APT (python3-*) and virtual environments are not touched.",
+    "undo": "Reinstall with: python3 -m pip install --user {name} (or pipx or a virtual environment on Ubuntu 24.04 and newer)."
+  },
+  "pkg.pip.core": {
+    "what": "{name} {version} is the tool Python uses to install packages.",
+    "why": "Winnow uses it to remove the other Python packages.",
+    "if_removed": "Winnow never removes it. Without pip you could not install or remove Python packages for your user.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "app.deb": {
+    "what": "{name} is an application installed from a .deb package ({pkg} {version}). {summary}",
+    "why": "{source} Installed by you, an installer or a vendor's repository rather than being part of Ubuntu itself.",
+    "if_removed": "The application is uninstalled together with the libraries and helper packages that were installed only for it. Your settings and documents in your home folder stay. Preview shows the complete list of packages first, and Winnow refuses if a system package would be affected.",
+    "undo": "Reinstall with: sudo apt install {pkg} (or install the vendor's .deb file again). Your settings are kept, so it will pick up where you left off."
+  },
+  "app.protected": {
+    "what": "{name} is part of the system ({pkg} {version}). {summary}",
+    "why": "It is {reason}.",
+    "if_removed": "Winnow never removes it: the desktop or the system could stop working.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "app.snap": {
+    "what": "{name} {version} is an application installed as a snap, published by {publisher}.",
+    "why": "Snaps are apps that Ubuntu runs in a sandbox, installed from the Snap Store, often by the Ubuntu Software app.",
+    "if_removed": "The app and its program files are removed. Snap saves a snapshot of the app's data automatically, which Ubuntu keeps for a few days, and your own documents are not touched.",
+    "undo": "Reinstall with: sudo snap install {name}. Saved data can be restored with: snap restore."
+  },
+  "app.snap.protected": {
+    "what": "{name} is a snap that Ubuntu or other snaps depend on.",
+    "why": "It is {reason}.",
+    "if_removed": "Winnow never removes it: other applications would stop working.",
+    "undo": "Report only: Winnow does not change this."
+  },
+  "app.flatpak": {
+    "what": "{name} ({appid}) {version} is an application installed with Flatpak.",
+    "why": "Flatpak apps come from Flathub or another Flatpak source and run in a sandbox, separate from the apps installed with APT.",
+    "if_removed": "The app is uninstalled. Its data under ~/.var/app stays until you delete it. Runtimes that nothing uses any more can then be cleaned with the Flatpak cleanup.",
+    "undo": "Reinstall with: flatpak install {appid}."
+  },
+  "appcache": {
+    "what": "Cache files of {name}: {where}.",
+    "why": "Apps built on Electron or Chromium (such as VS Code, Slack, Discord and browsers) and Flatpak or Snap apps keep downloaded data, compiled code and logs here to start faster. It adds up to {size}.",
+    "if_removed": "The app rebuilds what it needs the next time it runs, so the first start can be slower. Your settings, logins, extensions and documents are not stored in these folders and are not touched. For the best result, close the app first.",
+    "undo": "Not needed; the app recreates its cache automatically."
+  },
+  "leftovers": {
+    "what": "Data that {name} left behind in your home folder: {where}.",
+    "why": "{name} no longer seems to be installed (no APT package, snap, Flatpak or program file was found), but the folders where it kept its settings and downloaded data are still there. They take {size}.",
+    "if_removed": "The folders go to the Trash, so you can still put them back. If you installed {name} some other way, for example an AppImage or a download you unpacked yourself, Winnow cannot see it: keep these folders in that case. Reinstalling the app later starts fresh, without your old settings, logins or extensions.",
+    "undo": "Restore the folders from the Trash (they keep their original location) before you empty it."
+  }
+}

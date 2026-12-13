@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winnow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the scan options</a>
+  <header class="top">
+    <div class="brand">
+      <h1>Winnow</h1>
+      <p class="tag">Know what you're removing.</p>
+    </div>
+    <div class="top-actions">
+      <span id="version" class="muted"></span>
+      <button id="btn-hidden" class="ghost" type="button">Hidden items</button>
+      <button id="btn-history" class="ghost" type="button">History</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="root-warning" class="banner warn" hidden>
+      Winnow is running as root, so it inspects root's home folder. Start it as your normal user instead.
+    </div>
+
+    <section class="panel">
+      <h2>What to scan</h2>
+      <div id="scanner-list" class="chips" role="group" aria-label="Scanners"></div>
+      <h3 class="sub">Installed packages <span class="muted">list what you installed (apt, npm, pnpm, pip) and remove what you no longer want</span></h3>
+      <div id="package-list" class="chips" role="group" aria-label="Package lists"></div>
+      <h3 class="sub">Installed applications <span class="muted">uninstall apps such as Docker Desktop, VS Code or MongoDB just by selecting them</span></h3>
+      <div id="app-list" class="chips" role="group" aria-label="Application lists"></div>
+      <div class="row">
+        <button id="btn-scan" class="primary" type="button">Scan</button>
+        <label class="inline"><input type="checkbox" id="chk-deep"> Include slow scanners (large files, duplicates, node_modules)</label>
+        <span id="scan-status" class="muted" role="status"></span>
+      </div>
+    </section>
+
+    <div id="empty" class="muted center">Pick what to scan and press Scan. Nothing is changed by scanning.</div>
+    <div id="results" tabindex="-1" aria-label="Scan results"></div>
+  </main>
+
+  <footer id="bar" class="bar" hidden>
+    <div class="bar-info">
+      <strong id="sel-count" aria-live="polite">0 selected</strong>
+      <span id="sel-size" class="muted"></span>
+    </div>
+    <label class="inline"><input type="checkbox" id="chk-permanent"> Delete permanently (skip Trash)</label>
+    <button id="btn-preview" class="ghost" type="button">Preview</button>
+    <button id="btn-clean" class="danger" type="button">Clean selected</button>
+  </footer>
+
+  <dialog id="dlg-confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h3 id="confirm-title">Remove selected items?</h3>
+      <p id="confirm-text"></p>
+      <div class="dlg-actions">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="ok" class="danger" id="confirm-ok">Remove</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-outcome" aria-labelledby="outcome-title">
+    <h3 id="outcome-title">Result</h3>
+    <div id="outcome-body" class="scroll"></div>
+    <div class="dlg-actions"><button id="outcome-close" class="primary" type="button">Close</button></div>
+  </dialog>
+
+  <dialog id="dlg-history" aria-labelledby="history-title">
+    <h3 id="history-title">History</h3>
+    <div id="history-body" class="scroll"></div>
+    <div class="dlg-actions"><button id="history-close" class="primary" type="button">Close</button></div>
+  </dialog>
+
+  <dialog id="dlg-hidden" aria-labelledby="hidden-title">
+    <h3 id="hidden-title">Hidden items</h3>
+    <p class="muted">These items are left out of every scan. Show one again to have it listed on the next scan.</p>
+    <div id="hidden-body" class="scroll"></div>
+    <p id="hidden-note" class="muted" role="status"></p>
+    <div class="dlg-actions"><button id="hidden-close" class="primary" type="button">Close</button></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

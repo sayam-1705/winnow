@@ -1,0 +1,20 @@
+name: Feature request
+description: An idea for something Winnow could find or do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to clean up?
+      description: Describe the problem, not just the solution. Where does the space or clutter come from?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Winnow do?
+  - type: textarea
+    id: safety
+    attributes:
+      label: How could this go wrong?
+      description: What would you lose if Winnow offered this and someone removed it? Is there a way to tell it is safe?

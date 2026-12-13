@@ -1,0 +1,25 @@
+name: Improve an explanation
+description: An "explain this item" text is wrong, unclear or missing something
+labels: [explain-rules, good first issue]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No Go needed. The texts live in `internal/explain/rules.json`; see [docs/EXPLAIN_RULES.md](https://github.com/sayam-1705/winnow/blob/main/docs/EXPLAIN_RULES.md). You are welcome to send a pull request yourself.
+  - type: input
+    id: item
+    attributes:
+      label: Which item or rule?
+      description: The item id (`winnow explain <id>`) or the rule key from rules.json
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: Suggested wording

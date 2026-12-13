@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!--
+  Lets pkexec show a clear prompt when Winnow needs administrator rights.
+  The helper only ever runs a fixed list of operations and re-validates every
+  argument itself (see internal/priv); this file does not widen what it can do.
+  @BINPATH@ is replaced with the installed path of the winnow binary.
+-->
+<policyconfig>
+  <vendor>Winnow</vendor>
+  <vendor_url>https://github.com/sayam-1705/winnow</vendor_url>
+
+  <action id="io.github.sayam-1705.winnow.helper">
+    <description>Clean up system files with Winnow</description>
+    <message>Authentication is required to let Winnow remove unused packages, old kernels and system logs</message>
+    <icon_name>winnow</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@BINPATH@</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>

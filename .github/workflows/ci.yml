@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Format
+        run: make fmt-check
+      - name: Vet
+        run: make vet
+      - name: Test (race detector)
+        run: make race
+      - name: Build
+        run: make build
+      - name: Smoke test the binary
+        run: |
+          ./dist/winnow version
+          ./dist/winnow list
+          ./dist/winnow completion bash > /dev/null
+      - name: Build release files
+        run: VERSION=0.0.0-ci SOURCE_DATE_EPOCH=0 ./packaging/build-release.sh
+      - name: Check the .deb
+        run: |
+          dpkg-deb --info dist/release/winnow_*_amd64.deb
+          sudo apt-get install -y ./dist/release/winnow_*_amd64.deb
+          winnow version
+          test -f /usr/share/man/man1/winnow.1.gz
+          test -f /usr/share/bash-completion/completions/winnow
+          sudo apt-get remove -y winnow
+
+  # The privileged helper's argument validators are the part where a bug hurts
+  # most, so the fuzz targets run on every change (briefly) as well as the
+  # seed corpus that `go test` already covers.
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Fuzz for a short while
+        run: make fuzz FUZZTIME=10s
+
+  lint-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: |
+          sudo apt-get install -y shellcheck
+          shellcheck packaging/build-deb.sh packaging/build-release.sh
+
+  vulncheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          govulncheck ./...

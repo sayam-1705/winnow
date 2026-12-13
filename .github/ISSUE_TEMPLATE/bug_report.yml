@@ -1,0 +1,46 @@
+name: Bug report
+description: Something went wrong, or Winnow offered something it should not have
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If Winnow offered to remove something that is **important** (a protected folder, a package the system needs), please also tell us, even if you did not remove it. Those are the most valuable reports. For security problems use the private report link instead.
+  - type: input
+    id: version
+    attributes:
+      label: Winnow version
+      description: Output of `winnow version`
+    validations:
+      required: true
+  - type: input
+    id: ubuntu
+    attributes:
+      label: Ubuntu version
+      description: Output of `lsb_release -ds` and `uname -r`
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How did you use it?
+      options: [Command line, Graphical interface (winnow gui)]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Commands or steps
+      description: Please run with `--dry-run` where you can. Remove anything private from the output.
+      render: shell
+  - type: textarea
+    id: log
+    attributes:
+      label: Output
+      render: text

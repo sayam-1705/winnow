@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Winnow">
+  <rect width="128" height="128" rx="28" fill="#2f7d5b"/>
+  <!-- a shallow winnowing basket with grain falling out and chaff blowing away -->
+  <path d="M26 70 Q64 112 102 70 Z" fill="#f6f7f4"/>
+  <circle cx="50" cy="56" r="5" fill="#f6f7f4"/>
+  <circle cx="64" cy="48" r="5" fill="#f6f7f4"/>
+  <circle cx="78" cy="56" r="5" fill="#f6f7f4"/>
+  <path d="M90 34 q10 -6 20 0 M92 44 q8 -5 16 0 M86 24 q10 -6 20 0" fill="none" stroke="#f6f7f4" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>

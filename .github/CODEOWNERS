@@ -1,0 +1,7 @@
+# The privileged helper and the safety Guard decide what Winnow may delete:
+# changes there always need the maintainer's review.
+*                         @sayam-1705
+/internal/priv/           @sayam-1705
+/internal/core/safety.go  @sayam-1705
+/packaging/               @sayam-1705
+/.github/                 @sayam-1705
