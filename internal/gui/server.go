@@ -424,10 +424,16 @@ func Serve(ctx context.Context, opt Options, addr string, openBrowser bool, out 
 	go func() { errCh <- hs.Serve(ln) }()
 	select {
 	case <-ctx.Done():
-		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		shutdown, cancel := context.WithTimeout(context.Background(), 4*time.Second)
 		defer cancel()
-		_ = hs.Shutdown(shutdown)
-		return nil
+		if err := hs.Shutdown(shutdown); err != nil {
+			_ = hs.Close()
+		}
+		err := <-errCh
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
+		}
+		return err
 	case err := <-errCh:
 		if errors.Is(err, http.ErrServerClosed) {
 			return nil
