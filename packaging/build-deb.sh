@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build a .deb package for Winnow.
 #
-#   ./packaging/build-deb.sh                   # version from $VERSION or 0.3.0
+#   ./packaging/build-deb.sh                   # version from $VERSION or 1.0.0
 #   VERSION=0.4.0 ./packaging/build-deb.sh
 #   ARCH=arm64 ./packaging/build-deb.sh        # cross-build (no dpkg-architecture needed)
 #
@@ -10,7 +10,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-VERSION="${VERSION:-0.3.0}"
+VERSION="${VERSION:-1.0.0}"
 # Debian versions must start with a digit.
 DEB_VERSION="${VERSION#v}"
 case "$DEB_VERSION" in [0-9]*) ;; *) DEB_VERSION="0~${DEB_VERSION}" ;; esac

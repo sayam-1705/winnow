@@ -1,6 +1,6 @@
 .PHONY: build test race vet fmt fmt-check check fuzz run gui deb install uninstall clean
 
-VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 0.3.0)
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 1.0.0)
 PREFIX  ?= /usr/local
 BINDIR  ?= $(PREFIX)/bin
 DESTDIR ?=

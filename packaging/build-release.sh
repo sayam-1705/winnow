@@ -3,14 +3,14 @@
 # amd64 and arm64, plus SHA256SUMS. Used by the release workflow and runnable
 # locally:
 #
-#   VERSION=0.3.0 ./packaging/build-release.sh
+#   VERSION=1.0.0 ./packaging/build-release.sh
 #
 # Output: dist/release/
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-VERSION="${VERSION:?set VERSION, for example VERSION=0.3.0}"
+VERSION="${VERSION:?set VERSION, for example VERSION=1.0.0}"
 VERSION="${VERSION#v}"
 OUT="dist/release"
 rm -rf "$OUT" dist/tar

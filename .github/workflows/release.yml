@@ -1,7 +1,7 @@
 name: Release
 
-# Push a tag such as v0.3.0 to publish a release:
-#   git tag -a v0.3.0 -m "Winnow 0.3.0" && git push origin v0.3.0
+# Push a tag such as v1.0.0 to publish a release:
+#   git tag -a v1.0.0 -m "Winnow 1.0.0" && git push origin v1.0.0
 
 on:
   push:

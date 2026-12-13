@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.0
+
+First official stable release.
+
+- **Cleanup coverage**: expanded cleanup support across temporary files, user and application caches, leftover application data, APT, old kernels, Snap, Flatpak, Docker, logs, developer caches, old project dependencies, large files and duplicates.
+- **Package and application management**: list and uninstall installed APT, npm, pnpm and pip packages, as well as `.deb`, Snap and Flatpak applications. Removal previews include dependencies and protected system packages are never removable.
+- **Explainable cleanup**: every item includes what it is, why it exists, what happens if it is removed, how to undo it, its risk level and the exact action Winnow will take.
+- **Safety**: centralized deletion guard, Trash by default for eligible home-directory files, low-risk-only default selection, dry-run previews and independently validated privileged operations through `pkexec`.
+- **GUI**: embedded localhost web interface with grouped results, item explanations, filtering, Select all / Deselect all / Select recommended, application and package inventory, hidden items, cleanup previews and history.
+- **CLI**: `scan`, `clean`, `explain`, `list`, `apps`, `packages`, `log`, `ignore`, `config`, `gui` and shell completion commands; JSON output and selective cleanup.
+- **Configuration**: TOML settings for cleanup thresholds, risk defaults, scan roots and exclusions, with command-line options taking precedence.
+- **Recovery and history**: records cleanup actions and provides reinstall commands for removed packages and applications.
+- **Accessibility**: keyboard navigation, labelled dialogs, visible focus, announced status updates, reduced-motion and high-contrast support in the GUI.
+- **Packaging**: Ubuntu `.deb` packages, standalone Linux tarballs, polkit policy, desktop entry, application icon, man page and Bash, Zsh and Fish completions.
+- **Releases**: amd64 and arm64 builds with SHA-256 checksums and build provenance.
+- **Testing and CI**: automated tests, race detection, fuzz testing, formatting checks, `go vet`, ShellCheck, `govulncheck` and CodeQL.
+- **Compatibility**: designed for Ubuntu 26.04 LTS and also supports Ubuntu 24.04 LTS. Requires Go 1.27.5 or newer when building from source.
+
 ## 0.3.0
 
 First release meant for public use. Privileged steps (`pkexec`, `apt-get remove`, `snap remove`, Docker, Flatpak) were tested by hand on a real Ubuntu 26.04 machine before this release.
