@@ -17,7 +17,7 @@ git clone https://github.com/sayam-1705/winnow && cd winnow
 make check
 ```
 
-Go 1.24+ is required. There are no third-party dependencies.
+Go 1.27.5+ is required. There are no third-party dependencies.
 
 ## Adding a scanner
 

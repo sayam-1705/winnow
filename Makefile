@@ -60,7 +60,7 @@ uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/share/zsh/site-functions/_winnow
 	rm -f $(DESTDIR)$(PREFIX)/share/fish/vendor_completions.d/winnow.fish
 
-# Run the fuzz targets briefly (FUZZTIME=30s each). Needs Go 1.24+.
+# Run the fuzz targets briefly (FUZZTIME=30s each). Needs Go 1.27.5+.
 FUZZTIME ?= 15s
 fuzz:
 	@for t in core:FuzzParseDpkgFull core:FuzzParseSnapApps core:FuzzKernelParsing core:FuzzParseSizeAndDuration core:FuzzGuardCheck core:FuzzParseConfig priv:FuzzValidate scanners:FuzzNpmScanner scanners:FuzzPnpmScanner scanners:FuzzPipScanner scanners:FuzzFlatpakAppsScanner scanners:FuzzSnapAppsScanner scanners:FuzzLeftoversPaths; do \

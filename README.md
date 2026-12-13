@@ -109,7 +109,7 @@ The release also has static tarballs (`winnow_<version>_linux_<arch>.tar.gz`). I
 
 ### From source
 
-You need Go 1.24 or newer (`sudo apt install golang-go`, or `snap install go --classic` if the packaged version is older).
+You need Go 1.27.5 or newer (`sudo apt install golang-go`, or `snap install go --classic` if the packaged version is older).
 
 ```bash
 git clone https://github.com/sayam-1705/winnow
