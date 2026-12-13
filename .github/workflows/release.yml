@@ -57,7 +57,7 @@ jobs:
           ./packaging/build-release.sh
 
       - name: Prove where the files came from (build provenance)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: dist/release/*
 
